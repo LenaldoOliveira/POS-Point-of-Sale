@@ -1,0 +1,42 @@
+# Mini Sistema de Caixa
+
+produtos = {
+    "7891000100103": {"nome": "Arroz 1kg", "preco": 5.99},
+    "7891000100202": {"nome": "Feijão 1kg", "preco": 7.49},
+    "7891000100301": {"nome": "Macarrão", "preco": 4.25},
+}
+
+carrinho = []
+total = 0
+
+print("=== SISTEMA DE CAIXA ===")
+
+while True:
+    codigo = input("Digite o código do produto (ou '0' para finalizar): ")
+    
+    if codigo == "0":
+        break
+    
+    if codigo in produtos:
+        produto = produtos[codigo]
+        carrinho.append(produto)
+        total += produto["preco"]
+        print(f"Adicionado: {produto['nome']} - £{produto['preco']:.2f}")
+    else:
+        print("Produto não encontrado!")
+
+print("\n=== RESUMO DA COMPRA ===")
+for item in carrinho:
+    print(f"{item['nome']} - £{item['preco']:.2f}")
+
+print(f"\nTOTAL: £{total:.2f}")
+
+pagamento = float(input("Digite o valor pago: £"))
+
+troco = pagamento - total
+
+if troco >= 0:
+    print(f"Troco: £{troco:.2f}")
+    print("Compra finalizada com sucesso!")
+else:
+    print("Pagamento insuficiente!")
